@@ -1,0 +1,6 @@
+{
+  "name": "Pingo — ابزار حرفه‌ای Ping و مدیریت شبکه",
+  "description": "اپلیکیشن فارسی و راست‌به‌چپ Ping و مدیریت شبکه با طراحی Material 3، آمار زنده، تاریخچه شمسی، خلاصه شبکه و کد منبع کامل اندروید کاتلین (Jetpack Compose).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

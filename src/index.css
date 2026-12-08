@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Dynamic Material You Primary Palette (Default: Pingo Teal #00BFA5) */
+  --accent-500: #00BFA5;
+  --accent-600: #009E88;
+  --accent-700: #00796B;
+  --accent-400: #26D7BE;
+  --accent-soft: rgba(0, 191, 165, 0.12);
+  --accent-border: rgba(0, 191, 165, 0.28);
+}
+
+[data-palette="ocean"] {
+  --accent-500: #0284C7;
+  --accent-600: #0369A1;
+  --accent-700: #075985;
+  --accent-400: #38BDF8;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --accent-border: rgba(2, 132, 199, 0.28);
+}
+
+[data-palette="emerald"] {
+  --accent-500: #059669;
+  --accent-600: #047857;
+  --accent-700: #065F46;
+  --accent-400: #34D399;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --accent-border: rgba(5, 150, 105, 0.28);
+}
+
+[data-palette="indigo"] {
+  --accent-500: #4F46E5;
+  --accent-600: #4338CA;
+  --accent-700: #3730A3;
+  --accent-400: #818CF8;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+  --accent-border: rgba(79, 70, 229, 0.28);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    overflow-x: hidden;
+  }
+
+  .dark body,
+  .dark {
+    letter-spacing: 0.005em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Range Slider styled to Material 3 accent */
+input[type="range"].pingo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].pingo-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.dark input[type="range"].pingo-slider::-webkit-slider-runnable-track {
+  background: rgba(148, 163, 184, 0.2);
+}
+
+input[type="range"].pingo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 9999px;
+  background: var(--accent-500);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  margin-top: -7px;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark input[type="range"].pingo-slider::-webkit-slider-thumb {
+  border-color: #111A1F;
+}
+
+input[type="range"].pingo-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].pingo-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 2px;
+}
+
+/* Loading Shimmer */
+@keyframes pingo-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.pingo-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.08) 25%,
+    rgba(148, 163, 184, 0.2) 50%,
+    rgba(148, 163, 184, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: pingo-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pingo-shimmer {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
